@@ -1,0 +1,7 @@
+title: Anna · Writing
+url: https://annaninogurung.github.io
+baseurl: /blog
+future: true
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

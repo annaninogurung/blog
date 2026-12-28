@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,6 +63,8 @@ aside ul{margin:0;padding:0;list-style:none;line-height:2}
 .back{display:inline-block;margin-bottom:14px;font-size:11px}
 article .t{font-size:21px;color:var(--accent);font-family:var(--display);font-weight:var(--dw)}
 article p{color:var(--ink)}
+article img{max-width:100%;height:auto}
+.item[hidden]{display:none}
 footer{margin-top:14px;text-align:center;font-size:10px;color:var(--muted)}
 </style>
 <div class="cols">
@@ -69,7 +73,15 @@ footer{margin-top:14px;text-align:center;font-size:10px;color:var(--muted)}
       <nav aria-label="Filter posts">
         <button data-f="all" aria-pressed="true">all posts</button><button data-f="substack" aria-pressed="false">substack</button><button data-f="uni" aria-pressed="false">university</button>
       </nav>
-      <div id="list"></div>
+      <div id="list">
+        {% for post in site.posts %}{% if post.link and post.link != "" %}{% assign ext = true %}{% else %}{% assign ext = false %}{% endif %}
+        <a class="item box" data-kind="{{ post.kind | escape }}" {% if ext %}href="{{ post.link | escape }}" target="_blank" rel="noopener"{% else %}href="#{{ post.slug }}"{% endif %}>
+          <div class="t">{{ post.title | escape }}</div>
+          <div class="m">posted by Anna &middot; {% if post.date_label and post.date_label != "" %}{{ post.date_label | escape }}{% else %}{{ post.date | date: "%-d %b %Y" }}{% endif %}</div>
+          <div class="s">{{ post.summary | escape }} <span class="go">{% if ext %}read it{% else %}read here{% endif %} &rarr;</span></div>
+        </a>
+        {% endfor %}
+      </div>
     </div>
     <article id="reader" class="box" hidden></article>
   </main>
@@ -87,44 +99,32 @@ footer{margin-top:14px;text-align:center;font-size:10px;color:var(--muted)}
 <footer>&#9733; made with html and spite, like the old days &#9733;</footer>
 </div>
 
-<template id="essay-one">
-  <p><em>Sample text.</em> Paste your first university piece here, one paragraph per p tag.</p>
-  <p>It reads like a post, with its own link you can send to people.</p>
+{% for post in site.posts %}{% unless post.link and post.link != "" %}
+<template data-id="{{ post.slug }}">
+  <div class="t">{{ post.title | escape }}</div>
+  <div class="m">posted by Anna &middot; {% if post.date_label and post.date_label != "" %}{{ post.date_label | escape }}{% else %}{{ post.date | date: "%-d %b %Y" }}{% endif %}</div>
+  {{ post.content }}
 </template>
-<template id="about">
-  <p>A line or two about yourself goes here.</p>
+{% endunless %}{% endfor %}
+<template data-id="about">
+  <div class="t">About me</div>
+  {{ site.data.about.text | markdownify }}
 </template>
 
 <script>
-const posts=[
- {type:"substack",title:"Sample: your latest Substack post",date:"28 Dec 2026",summary:"One line on what it argues.",url:"https://substack.com"},
- {type:"substack",title:"Sample: an earlier Substack post",date:"12 Nov 2026",summary:"One line on what it argues.",url:"https://substack.com"},
- {type:"uni",title:"Sample: a university essay",date:"LSE, 2022",summary:"One line on what it's about.",id:"essay-one"}
-];
-const $=s=>document.querySelector(s);
-let filter="all";
-function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
-function drawList(){
- $("#list").replaceChildren(...posts.filter(p=>filter=="all"||p.type==filter).map(p=>{
-  const a=el("a","","item box");
-  if(p.url){a.href=p.url;a.target="_blank";a.rel="noopener"}else a.href="#"+p.id;
-  const s=el("div","","s");s.append(p.summary+" ",el("span",p.url?"read it \u2192":"read here \u2192","go"));
-  a.append(el("div",p.title,"t"),el("div","posted by Anna \u00b7 "+p.date,"m"),s);
-  return a})); }
-function setFilter(f){filter=f;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==f));drawList();save()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$$("nav button").forEach(b=>b.onclick=()=>{
+ const f=b.dataset.f;
+ $$("nav button").forEach(x=>x.setAttribute("aria-pressed",x==b));
+ $$("#list .item").forEach(i=>i.hidden=f!="all"&&i.dataset.kind!=f);
+});
 function route(){
- const h=location.hash.slice(1),p=posts.find(p=>p.id&&p.id==h),tpl=h=="about"?"about":null;
- const show=p||tpl;
- $("#home").hidden=!!show;$("#reader").hidden=!show;
- if(show){const back=el("a","\u2190 back to all writing","back");back.href="#home";
-  $("#reader").replaceChildren(back,el("div",p?p.title:"About me","t"),el("div",p?"posted by Anna \u00b7 "+p.date:"","m"),document.getElementById(p?p.id:"about").content.cloneNode(true));
-  scrollTo(0,0)} }
-const H=window.claude?.hot;
-function save(){H?.snapshot(()=>({filter}))}
-function start(d){setFilter(d.filter||"all");route()}
-addEventListener("hashchange",route);
-H?.ready?H.ready(start):start({});
+ const h=decodeURIComponent(location.hash.slice(1)),t=[...$$("template[data-id]")].find(t=>t.dataset.id==h);
+ $("#home").hidden=!!t;$("#reader").hidden=!t;
+ if(t){const back=document.createElement("a");back.className="back";back.href="#home";back.textContent="\u2190 back to all writing";
+  $("#reader").replaceChildren(back,t.content.cloneNode(true));scrollTo(0,0)}
+}
+addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
