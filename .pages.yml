@@ -1,0 +1,38 @@
+media:
+  input: assets/uploads
+  output: /blog/assets/uploads
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, kind, date]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: kind
+        label: Type
+        type: select
+        required: true
+        default: substack
+        options:
+          values:
+            - { value: substack, label: Substack }
+            - { value: uni, label: University }
+      - { name: summary, label: Summary, type: text, description: One line shown on the home page }
+      - { name: link, label: Substack link, type: string, description: Leave empty to have people read the text below on your blog }
+      - { name: date_label, label: Date text, type: string, description: "Optional. Shown instead of the date, e.g. LSE, 2022" }
+      - { name: published, label: Published, type: boolean, default: true }
+      - { name: body, label: Text, type: rich-text }
+  - name: about
+    label: About me
+    type: file
+    path: _data/about.yml
+    fields:
+      - { name: text, label: Text, type: rich-text }
