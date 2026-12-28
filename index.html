@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna · Writing</title>
+<meta name="claude:search" content="A personal writing archive styled like a mid-2000s blog. Readers switch between two period skins, filter posts, open Substack links, and read university essays on the page. Boxed sidebar layout in one skin, dark neon layout in the other.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html[data-skin=a]{--bg:#f9c2ad;--tile:rgba(255,255,255,.2);--panel:#fff7f3;--panel2:#fde3da;--head:#d4574f;--headtext:#fff;--sub:#ffd8cf;--ink:#4d2e2b;--muted:#a87c76;--line:#eda797;--accent:#cb4e51;--visited:#8a3b68;--star:#cb4e51;--display:Verdana,Geneva,sans-serif;--dw:700;--font:Verdana,Geneva,sans-serif;--size:12px;--shadow:0 1px 0 #6c8fc0}
+html[data-skin=b]{--bg:#14141c;--tile:rgba(143,176,255,.05);--panel:#1f1f2e;--panel2:#191926;--head:transparent;--headtext:#8fb0ff;--sub:#5fcfc4;--ink:#d6d2e8;--muted:#8a86a8;--line:#3a3a52;--accent:#5fcfc4;--visited:#c99bff;--star:#5fcfc4;--display:'Trebuchet MS',Verdana,Geneva,sans-serif;--dw:700;--font:'Courier Prime','Courier New',monospace;--size:13px;--shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(45deg,var(--tile) 0 6px,transparent 6px 12px);color:var(--ink);font:var(--size)/1.7 var(--font)}
+a{color:var(--accent)}a:visited{color:var(--visited)}
+.page{max-width:720px;margin:0 auto;padding:12px}
+.skinbar{text-align:right;padding:8px 14px 0;font:11px/1 Verdana,sans-serif}
+.skinbar button{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:4px 9px;margin-left:5px;cursor:pointer;font:inherit}
+.skinbar button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="skinbar">skin: <button data-s="a" aria-pressed="true">2004</button><button data-s="b" aria-pressed="false">2006</button></div>
+<div class="page">
+
+<style>
+header{background:var(--head);padding:16px 18px;margin-bottom:12px}
+html[data-skin=a] header{border-bottom:4px solid #c3c8cf}
+html[data-skin=b] header{text-align:center;border-bottom:2px dotted var(--accent);padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:14px}
+html[data-skin=b] .brand{justify-content:center}
+.brand h1{margin:0;font-family:var(--display);font-weight:var(--dw);font-size:33px;line-height:1.1;color:var(--headtext)}
+html[data-skin=a] .brand h1{letter-spacing:-.02em;font-size:30px}
+html[data-skin=b] .brand h1{text-transform:lowercase;letter-spacing:.07em;font-size:30px}
+.star{width:48px;height:48px;flex:none;transform:rotate(-6deg)}
+.tagline{color:var(--sub);margin:4px 0 0;font-size:11px;letter-spacing:.04em}
+html[data-skin=b] .tagline{letter-spacing:.18em;text-transform:uppercase}
+</style>
+<header>
+  <div class="brand">
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#b4bac2"/><stop offset=".65" stop-color="#e6e9ed"/><stop offset="1" stop-color="#9aa1ab"/>
+      </linearGradient></defs>
+      <path fill="url(#silver)" d="M51 7C55 17 58 27 63 36C73 36 83 37 94 40C86 47 79 54 71 60C74 71 77 81 79 92C69 87 60 81 50 75C41 81 32 87 21 91C23 81 27 70 29 61C21 54 13 47 6 39C17 38 27 37 37 36C41 26 46 16 51 7Z"/>
+      <path stroke="var(--star)" stroke-width="3.6" d="M50 7C54 18 59 26 63 36C74 35 84 38 94 39C87 48 78 53 71 61C73 71 78 82 79 92C68 88 60 80 50 75C40 80 32 88 21 91C22 80 28 71 29 60C22 53 12 48 6 39C17 37 26 38 37 36C42 27 45 15 52 8"/>
+      <path stroke="var(--star)" stroke-width="1.4" opacity=".65" d="M48 11C45 20 40 29 38 37C28 39 18 38 9 41M64 38C73 39 83 37 92 41M78 89C68 83 59 80 51 73M30 63C27 72 25 80 23 89"/>
+    </svg>
+    <h1>Anna</h1>
+  </div>
+  <p class="tagline">thoughts on risk, markets and whatever else</p>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 164px;gap:12px}
+html[data-skin=b] .cols{grid-template-columns:minmax(0,1fr)}
+html[data-skin=b] aside{order:-1}
+@media (max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+.box{background:var(--panel);padding:14px 16px;box-shadow:var(--shadow)}
+html[data-skin=a] .box{border:2px solid #fff;outline:1px solid var(--line)}
+html[data-skin=b] .box{border-left:3px solid var(--accent)}
+nav{margin-bottom:10px;font-size:11px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:0 0 4px;margin-right:14px;cursor:pointer;font:inherit}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.item{display:block;text-decoration:none;color:inherit;margin-bottom:12px}
+.item .t{color:var(--accent);font-size:15px;font-weight:700}
+html[data-skin=b] .item .t{color:#fff;font-weight:400}
+.item .m{color:var(--muted);font-size:10px;border-bottom:1px dashed var(--line);padding-bottom:5px;margin:2px 0 7px}
+.item .s{color:var(--ink)}
+.item .go{color:var(--accent);text-decoration:underline}
+aside .box{padding:10px 12px;font-size:11px}
+html[data-skin=a] aside .box{background:var(--panel2)}
+aside h2{font-size:11px;margin:0 0 6px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+aside ul{margin:0;padding:0;list-style:none;line-height:2}
+html[data-skin=b] aside ul{display:flex;gap:18px;justify-content:center;line-height:1.4}
+.back{display:inline-block;margin-bottom:14px;font-size:11px}
+article .t{font-size:21px;color:var(--accent);font-family:var(--display);font-weight:var(--dw)}
+html[data-skin=b] article .t{color:#fff}
+article p{color:var(--ink)}
+footer{margin-top:14px;text-align:center;font-size:10px;color:var(--muted)}
+</style>
+<div class="cols">
+  <main>
+    <div id="home">
+      <nav aria-label="Filter posts">
+        <button data-f="all" aria-pressed="true">all posts</button><button data-f="substack" aria-pressed="false">substack</button><button data-f="uni" aria-pressed="false">university</button>
+      </nav>
+      <div id="list"></div>
+    </div>
+    <article id="reader" class="box" hidden></article>
+  </main>
+  <aside>
+    <div class="box">
+      <h2>&#9642; elsewhere</h2>
+      <ul>
+        <li><a href="https://substack.com">substack</a></li>
+        <li><a href="#home">archive</a></li>
+        <li><a href="#about">about me</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+<footer>&#9733; made with html and spite, like the old days &#9733;</footer>
+</div>
+
+<template id="essay-one">
+  <p><em>Sample text.</em> Paste your first university piece here, one paragraph per p tag.</p>
+  <p>It reads like a post, with its own link you can send to people.</p>
+</template>
+<template id="about">
+  <p>A line or two about yourself goes here.</p>
+</template>
+
+<script>
+const posts=[
+ {type:"substack",title:"Sample: your latest Substack post",date:"28 Dec 2026",summary:"One line on what it argues.",url:"https://substack.com"},
+ {type:"substack",title:"Sample: an earlier Substack post",date:"12 Nov 2026",summary:"One line on what it argues.",url:"https://substack.com"},
+ {type:"uni",title:"Sample: a university essay",date:"LSE, 2022",summary:"One line on what it's about.",id:"essay-one"}
+];
+const $=s=>document.querySelector(s);
+let filter="all",skin="a";
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function drawList(){
+ $("#list").replaceChildren(...posts.filter(p=>filter=="all"||p.type==filter).map(p=>{
+  const a=el("a","","item box");
+  if(p.url){a.href=p.url;a.target="_blank";a.rel="noopener"}else a.href="#"+p.id;
+  const s=el("div","","s");s.append(p.summary+" ",el("span",p.url?"read it \u2192":"read here \u2192","go"));
+  a.append(el("div",p.title,"t"),el("div","posted by Anna \u00b7 "+p.date,"m"),s);
+  return a})); }
+function setFilter(f){filter=f;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==f));drawList();save()}
+function setSkin(s){skin=s;document.documentElement.dataset.skin=s;document.querySelectorAll(".skinbar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==s));try{localStorage.setItem("skin",s)}catch(e){}save()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+document.querySelectorAll(".skinbar button").forEach(b=>b.onclick=()=>setSkin(b.dataset.s));
+function route(){
+ const h=location.hash.slice(1),p=posts.find(p=>p.id&&p.id==h),tpl=h=="about"?"about":null;
+ const show=p||tpl;
+ $("#home").hidden=!!show;$("#reader").hidden=!show;
+ if(show){const back=el("a","\u2190 back to all writing","back");back.href="#home";
+  $("#reader").replaceChildren(back,el("div",p?p.title:"About me","t"),el("div",p?"posted by Anna \u00b7 "+p.date:"","m"),document.getElementById(p?p.id:"about").content.cloneNode(true));
+  scrollTo(0,0)} }
+const H=window.claude?.hot;
+function save(){H?.snapshot(()=>({filter,skin}))}
+function start(d){let s=d.skin;if(!s){try{s=localStorage.getItem("skin")}catch(e){}}setSkin(s=="b"?"b":"a");setFilter(d.filter||"all");route()}
+addEventListener("hashchange",route);
+H?.ready?H.ready(start):start({});
+</script>
+</body>
+</html>
